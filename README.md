@@ -2,11 +2,11 @@
   <img src="https://raw.githubusercontent.com/superblocksteam/terraform-aws-superblocks/main/assets/logo.png" style="height:60px"/>
 </h1>
 
-<h1 align="center">Superblocks Terraform Module - AWS</h1>
+<h1 align="center">Prod AI Terraform Module - AWS</h1>
 
 <br/>
 
-This document contains configuration and deployment details for deploying the Superblocks agent to AWS.
+This document contains configuration and deployment details for deploying the Prod AI agent to AWS.
 
 ## Deploy with Terraform
 
@@ -22,11 +22,11 @@ brew install hashicorp/tap/terraform
 Terraform officially supports `MacOS|Windows|Linux|FreeBSD|OpenBSD|Solaris`
 Check out this <https://developer.hashicorp.com/terraform/downloads> for more details
 
-### Deploy Superblocks On-Premise-Agent
+### Deploy Prod AI On-Premise-Agent
 
 #### Create your Terraform file
 
-To get started, you'll need a `superblocks_agent_key`. To generate an agent key, go to the [Superblocks On-Premise Agent Setup Wizard](https://app.superblocks.com/opas)
+To get started, you'll need a `superblocks_agent_key`. To generate an agent key, go to the [Prod AI On-Premise Agent Setup Wizard](https://app.superblocks.com/opas)
 
 ```terraform
 module "terraform_aws_superblocks" {
@@ -64,7 +64,7 @@ terraform apply
 
 #### Public Networking
 
-ECS instances running the Superblocks On-Premise Agent are configured to receive traffic from a **private** Elastic Load Balancer. Allow public traffic to your On-Premise Agent by adding
+ECS instances running the Prod AI On-Premise Agent are configured to receive traffic from a **private** Elastic Load Balancer. Allow public traffic to your On-Premise Agent by adding
 
 ```terraform
 lb_internal = false
@@ -304,14 +304,14 @@ resource "aws_iam_role_policy_attachment" "ecr_policy_attachment" {
 
 The [_Task IAM Role_](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) is different and in addition to the _Task Execution Role_. The `Task IAM Role` is optional, but you will need it if you want to leverage instance credentials you get automatically from the Container Credential Provider to access other AWS APIs via an SDK.
 
-**NOTE**: As of this writing (10/14/2023) instance credentials for Python boto3 doesn't actually work in Superblocks. But a ticket is in process to fix this
+**NOTE**: As of this writing (10/14/2023) instance credentials for Python boto3 doesn't actually work in Prod AI. But a ticket is in process to fix this
 
 To use this, you must:
 
 * Create the Role (its different than the _Task Execution Role_)
 * Create the policy to give the kind of access you want
 * Attach the policy to the role
-* Pass in the ARN of the role to the SuperBlocks terraform module
+* Pass in the ARN of the role to the Prod AI terraform module
 
 The definition for the parameter to pass in the role ARN is:
 
@@ -319,7 +319,7 @@ The definition for the parameter to pass in the role ARN is:
 variable "superblocks_agent_role_arn" {
   type        = string
   default     = null
-  description = "ARN of the Task IAM role (not the Task Execution) that allows the Superblocks Agent container(s) to make calls to other AWS services. This can be leveraged for using Superblocks integrations like S3, DynamoDB, etc."
+  description = "ARN of the Task IAM role (not the Task Execution) that allows the Prod AI Agent container(s) to make calls to other AWS services. This can be leveraged for using Prod AI integrations like S3, DynamoDB, etc."
 }
 ```
 
@@ -424,7 +424,7 @@ module "terraform_aws_superblocks" {
 
 #### Private Docker Repository
 
-The Superblocks agent can be extended in various ways. When extending the base image, you'll need to host your own private image. If your custom image is hosted in a **private** container repository, you can set the following variables so the Terraform module has permission to download your container.
+The Prod AI agent can be extended in various ways. When extending the base image, you'll need to host your own private image. If your custom image is hosted in a **private** container repository, you can set the following variables so the Terraform module has permission to download your container.
 
 ```terraform
 superblocks_agent_image = "myprivaterepository.io/my-image:my-tag"
@@ -453,7 +453,7 @@ variable "superblocks_agent_tags" {
 variable "superblocks_agent_image" {
   type        = string
   default     = "ghcr.io/superblocksteam/agent"
-  description = "The docker image used by Superblocks Agent container instance"
+  description = "The docker image used by Prod AI Agent container instance"
 }
 
 variable "name_prefix" {
@@ -483,25 +483,25 @@ variable "superblocks_grpc_msg_req_max" {
 variable "superblocks_timeout" {
   type        = string
   default     = "10000000000"
-  description = "The maximum amount of time in nanoseconds before a request is aborted. This applies for http requests against the Superblocks server and does not apply to the execution time limit of a workload."
+  description = "The maximum amount of time in nanoseconds before a request is aborted. This applies for http requests against the Prod AI server and does not apply to the execution time limit of a workload."
 }
 
 variable "superblocks_log_level" {
   type        = string
   default     = "info"
-  description = "Logging level for the superblocks agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
+  description = "Logging level for the Prod AI agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
 }
 
 variable "superblocks_agent_handle_cors" {
   type        = bool
   default     = true
-  description = "Whether to enable CORS support for the Superblocks Agent. This is required if you don't have a reverse proxy in front of the agent that handles CORS. This will allow CORS for all origins."
+  description = "Whether to enable CORS support for the Prod AI Agent. This is required if you don't have a reverse proxy in front of the agent that handles CORS. This will allow CORS for all origins."
 }
 
 variable "superblocks_agent_environment_variables" {
   type        = list(map(string))
   default     = []
-  description = "Environment variables that will be passed to the Superblocks Agent container(s). This can be specified in the form of [{name = "key", value = "value"}]."
+  description = "Environment variables that will be passed to the Prod AI Agent container(s). This can be specified in the form of [{name = "key", value = "value"}]."
 }
 ```
 

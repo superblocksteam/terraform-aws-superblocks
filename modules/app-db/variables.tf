@@ -76,7 +76,7 @@ variable "agent_name" {
 
 variable "agent_tags" {
   type        = list(string)
-  description = "Agent profile tags this OPA is registered with (from the app-db-prereqs module output agents[<name>].agent_tags). Used to populate the lifecycle config profiles — must match the agent_tags the OPA advertises to Superblocks. Wildcards are not permitted."
+  description = "Agent profile tags this OPA is registered with (from the app-db-prereqs module output agents[<name>].agent_tags). Used to populate the lifecycle config profiles — must match the agent_tags the OPA advertises to Prod AI. Wildcards are not permitted."
 
   validation {
     condition     = length(var.agent_tags) > 0
