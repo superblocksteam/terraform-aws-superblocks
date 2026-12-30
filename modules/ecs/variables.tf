@@ -90,7 +90,7 @@ variable "container_scale_up_when_cpu_pct_above" {
 variable "task_role_arn" {
   type        = string
   default     = null
-  description = "ARN of IAM role that allows the agent container task to make calls to other AWS services. This can be leveraged for using Superblocks integrations like S3, DynamoDB, etc."
+  description = "ARN of IAM role that allows the agent container task to make calls to other AWS services. This can be leveraged for using Prod AI integrations like S3, DynamoDB, etc."
 }
 
 variable "create_sg" {

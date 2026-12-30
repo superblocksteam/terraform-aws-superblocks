@@ -15,7 +15,7 @@ variable "superblocks_agent_environment" {
   default     = "*"
   description = <<EOF
     DEPRECATED! Use superblocks_agent_tags instead.
-    Use this varible to differentiate Superblocks Agent running environment.
+    This variable identifies the environment where the Prod AI agent runs.
     Valid values are "*", "staging" and "production"
   EOF
 }
@@ -39,19 +39,19 @@ variable "superblocks_agent_tags" {
 variable "superblocks_agent_http_port" {
   type        = number
   default     = "8080"
-  description = "The http port number used by Superblocks Agent container instance"
+  description = "The http port number used by Prod AI Agent container instance"
 }
 
 variable "superblocks_agent_grpc_port" {
   type        = number
   default     = "8081"
-  description = "The grpc port number used by Superblocks Agent container instance"
+  description = "The grpc port number used by Prod AI Agent container instance"
 }
 
 variable "superblocks_agent_image" {
   type        = string
   default     = "ghcr.io/superblocksteam/agent"
-  description = "The docker image used by Superblocks Agent container instance"
+  description = "The docker image used by Prod AI Agent container instance"
 }
 
 variable "superblocks_repository_credentials_secret_arn" {
@@ -63,7 +63,7 @@ variable "superblocks_repository_credentials_secret_arn" {
 variable "superblocks_server_url" {
   type        = string
   default     = "https://api.superblocks.com"
-  description = "Superblocks API Server URL"
+  description = "Prod AI API Server URL"
 }
 
 variable "name_prefix" {
@@ -85,13 +85,13 @@ variable "superblocks_agent_data_domain" {
     condition     = contains(["app.superblocks.com", "eu.superblocks.com"], var.superblocks_agent_data_domain)
     error_message = "The data domain is invalid. Please use 'app.superblocks.com' or 'eu.superblocks.com'."
   }
-  description = "The domain name for the specific Superblocks region that hosts your data."
+  description = "The domain name for the specific Prod AI region that hosts your data."
 }
 
 variable "superblocks_agent_role_arn" {
   type        = string
   default     = null
-  description = "ARN of IAM role that allows the Superblocks Agent container(s) to make calls to other AWS services. This can be leveraged for using Superblocks integrations like S3, DynamoDB, etc."
+  description = "ARN of IAM role that allows the Prod AI Agent container(s) to make calls to other AWS services. This can be leveraged for using Prod AI integrations like S3, DynamoDB, etc."
 }
 
 variable "superblocks_grpc_msg_res_max" {
@@ -115,25 +115,25 @@ variable "superblocks_grpc_msg_req_max" {
 variable "superblocks_timeout" {
   type        = string
   default     = "10000000000"
-  description = "The maximum amount of time in nanoseconds before a request is aborted. This applies for http requests against the Superblocks server and does not apply to the execution time limit of a workload."
+  description = "The maximum amount of time in nanoseconds before a request is aborted. This applies for http requests against the Prod AI server and does not apply to the execution time limit of a workload."
 }
 
 variable "superblocks_log_level" {
   type        = string
   default     = "info"
-  description = "Logging level for the superblocks agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
+  description = "Logging level for the Prod AI agent. Accepted values are 'debug', 'info', 'warn', 'error', 'fatal', 'panic'."
 }
 
 variable "superblocks_agent_handle_cors" {
   type        = bool
   default     = true
-  description = "Whether to enable CORS support for the Superblocks Agent. This is required if you don't have a reverse proxy in front of the agent that handles CORS. This will allow CORS for all origins."
+  description = "Whether to enable CORS support for the Prod AI Agent. This is required if you don't have a reverse proxy in front of the agent that handles CORS. This will allow CORS for all origins."
 }
 
 variable "superblocks_agent_environment_variables" {
   type        = list(map(string))
   default     = []
-  description = "Environment variables that will be passed to the Superblocks Agent container(s). This can be specified in the form of [{name = \"key\", value = \"value\"}]."
+  description = "Environment variables that will be passed to the Prod AI Agent container(s). This can be specified in the form of [{name = \"key\", value = \"value\"}]."
 }
 
 #################################################################
@@ -241,7 +241,7 @@ variable "dns_ttl" {
   type        = number
   default     = 120
   description = <<EOF
-    This is the TTL of the DNS record in seconds that's used for Superblocks Agent.
+    This is the TTL of the DNS record in seconds that's used for Prod AI Agent.
     It's used if 'create_dns' is set to true
   EOF
 }
@@ -258,7 +258,7 @@ variable "create_certs" {
 variable "domain" {
   type        = string
   description = <<EOF
-    This is the intended domain name of your Superblocks Agent. This will be used to setup your certificate and loadbalancer and registration of the agent against the Superblocks Server.
+    This is the intended domain name of your Prod AI Agent. This will be used to setup your certificate and loadbalancer and registration of the agent against the Prod AI Server.
   EOF
   validation {
     condition     = length(var.domain) > 0
@@ -270,7 +270,7 @@ variable "subdomain" {
   type        = string
   default     = "superblocks-agent"
   description = <<EOF
-    This is the intended subdomain name of your Superblocks Agent. This will be used to setup your certificate and loadbalancer and registration of the agent against the Superblocks Server.
+    This is the intended subdomain name of your Prod AI Agent. This will be used to setup your certificate and loadbalancer and registration of the agent against the Prod AI Server.
   EOF
 }
 
@@ -299,7 +299,7 @@ variable "lb_target_group_http_arns" {
   type        = list(string)
   default     = []
   description = <<EOF
-    These are the additional arns of http load balancer target group that's used for Superblocks Agent.
+    These are the additional arns of http load balancer target group that's used for Prod AI Agent.
     Required if 'create_lb' is set to false.
   EOF
 }
@@ -308,7 +308,7 @@ variable "lb_target_group_grpc_arns" {
   type        = list(string)
   default     = []
   description = <<EOF
-    These are the additional arns of grpc load balancer target group that's used for Superblocks Agent.
+    These are the additional arns of grpc load balancer target group that's used for Prod AI Agent.
     Required if 'create_lb' is set to false.
   EOF
 }

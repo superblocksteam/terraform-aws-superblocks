@@ -173,7 +173,7 @@ variable "s3_artifacts_name_prefix" {
 variable "superblocks_agent_data_domain" {
   type        = string
   default     = "app.superblocks.com"
-  description = "The domain name for the specific Superblocks region that hosts your data. When the artifacts bucket is created and allowed_origins is empty, CORS allows https://<this domain>."
+  description = "The domain name for the specific Prod AI region that hosts your data. When the artifacts bucket is created and allowed_origins is empty, CORS allows https://<this domain>."
 
   validation {
     condition     = contains(["app.superblocks.com", "eu.superblocks.com"], var.superblocks_agent_data_domain)
@@ -276,5 +276,5 @@ variable "existing_monitoring_role_arn" {
 variable "tags" {
   type        = map(string)
   default     = {}
-  description = "Additional tags to apply to all resources created by this module. Three keys are reserved and always overridden: ManagedBy = \"superblocks-app-database-lifecycle\", which the IAM conditions that scope the lifecycle worker's blast radius depend on, plus superblocks:owned = \"true\" and aws-apn-id, the ownership and AWS Partner Network attribution required on every Superblocks-created resource."
+  description = "Additional tags to apply to all resources created by this module. Three keys are reserved and always overridden: ManagedBy = \"superblocks-app-database-lifecycle\", which the IAM conditions that scope the lifecycle worker's blast radius depend on, plus superblocks:owned = \"true\" and aws-apn-id, the ownership and AWS Partner Network attribution required on every Prod AI-created resource."
 }
