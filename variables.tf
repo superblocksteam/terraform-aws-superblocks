@@ -15,7 +15,7 @@ variable "superblocks_agent_environment" {
   default     = "*"
   description = <<EOF
     DEPRECATED! Use superblocks_agent_tags instead.
-    Use this varible to differentiate Superblocks Agent running environment.
+    This variable identifies the environment where the Prod AI agent runs.
     Valid values are "*", "staging" and "production"
   EOF
 }
