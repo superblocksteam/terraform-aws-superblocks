@@ -40,7 +40,7 @@ module "app_db_prereqs" {
       # Optional: Kubernetes namespace and service account name of the OPA pod.
       # Used to scope the OIDC trust policy condition to the specific service account
       # (system:serviceaccount:<namespace>:<service_account_name>). Defaults match
-      # the standard Superblocks Helm chart values — only override if you deviate.
+      # the standard Prod AI Helm chart values — only override if you deviate.
       # namespace            = "superblocks"
       # service_account_name = "superblocks-agent"
 
